@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>权大兆 - 具身智能真机实验记录</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f6f8fa;
+      color: #1f2328;
+      line-height: 1.65;
+      padding: 28px 16px 56px;
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    header {
+      background: #ffffff;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .meta {
+      font-size: 0.92rem;
+      color: #57606a;
+      margin-bottom: 10px;
+    }
+    .nav {
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .nav a {
+      color: #0969da;
+      text-decoration: none;
+    }
+    .nav a:hover {
+      text-decoration: underline;
+    }
+    .item {
+      background: #ffffff;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+    }
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #eaeef2;
+    }
+    .item-title {
+      font-size: 1.12rem;
+      font-weight: 600;
+    }
+    .item-time {
+      font-size: 0.86rem;
+      color: #57606a;
+    }
+    video {
+      display: block;
+      width: 100%;
+      max-height: 490px;
+      background: #000000;
+      border-radius: 4px;
+      border: 1px solid #d0d7de;
+      margin-bottom: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+    th, td {
+      text-align: left;
+      padding: 6px 10px;
+      border: 1px solid #d8dee4;
+    }
+    th {
+      width: 110px;
+      background: #f6f8fa;
+      color: #24292f;
+      font-weight: 600;
+    }
+    ul {
+      padding-left: 18px;
+      font-size: 0.91rem;
+      color: #24292f;
+    }
+    li {
+      margin-bottom: 5px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
+      background: #eff1f3;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+    .dl {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: #57606a;
+    }
+    .dl a {
+      color: #0969da;
+      text-decoration: none;
+    }
+    .dl a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>权大兆 — 具身智能真机推理实验记录</h1>
+      <p class="meta">厦门大学嘉庚学院 · 自动化（2028 届）</p>
+      <div class="nav">
+        <a href="https://github.com/zhaobig38-lgtm">GitHub 主页</a>
+        <a href="https://github.com/zhaobig38-lgtm/pi05-piper-rtc-deploy">π0.5 双臂 RTC + 105Hz 部署代码</a>
+        <a href="mailto:273515505@qq.com">273515505@qq.com</a>
+      </div>
+    </header>
+
+    <section class="item">
+      <div class="item-head">
+        <h2 class="item-title">1. Piper 双臂衣物折叠真机推理（π0.5 + RTC + 105Hz 样条插值）</h2>
+        <span class="item-time">2026.10 – 至今</span>
+      </div>
+      <video controls playsinline preload="metadata" poster="videos/piper_poster.jpg">
+        <source src="videos/piper_pi05_folding.mp4" type="video/mp4" />
+      </video>
+      <table>
+        <tr><th>硬件平台</th><td>AgileX Piper 双臂（14-DoF，SocketCAN）+ 三路 USB 相机（前视 + 左右腕，30Hz 取流）</td></tr>
+        <tr><th>策略与微调</th><td>π0.5 全参微调 30,000 步（102 条 15Hz 遥操作叠衣数据，国产 DCU 训练与远程推理）</td></tr>
+        <tr><th>控制参数</th><td>15Hz 动作块（50 步）→ 约 0.8Hz 异步预取 → 105Hz（9.52ms/帧）保单调三次 Hermite 插值下发</td></tr>
+      </table>
+      <ul>
+        <li>修复 <code>LeRobot v0.5.0</code> 中 <code>RTCProcessor</code> 在计算速度场之后才开启 <code>requires_grad</code> 的顺序问题，恢复 300M 动作专家 VJP 雅可比引导项，并掩码屏蔽 <code>14..31</code> 填充维。</li>
+        <li>切换动作块时由运动中的旧轨迹与新轨迹做余弦融合，替代静态末帧锚点，消除约每 2s 一次的周期性刹停；用 Fritsch-Carlson 保单调样条加密至 105Hz，抑制桌面附近超调。</li>
+        <li>稳定性测试记录：连续运行 180s（142 个 Chunk、141 次启用 RTC 引导、18,907 帧 CAN 指令），0 报错。</li>
+      </ul>
+      <p class="dl">若浏览器播放受限，可直接打开视频文件：<a href="videos/piper_pi05_folding.mp4">piper_pi05_folding.mp4</a>｜源码：<a href="https://github.com/zhaobig38-lgtm/pi05-piper-rtc-deploy">pi05-piper-rtc-deploy</a></p>
+    </section>
+
+    <section class="item">
+      <div class="item-head">
+        <h2 class="item-title">2. SO101 机械臂纯视觉“取块—放块”自主推理（校级大创）</h2>
+        <span class="item-time">2025.11 – 2026.09</span>
+      </div>
+      <video controls playsinline preload="metadata" poster="videos/so101_poster.jpg">
+        <source src="videos/so101_lerobot_inference.mp4" type="video/mp4" />
+      </video>
+      <table>
+        <tr><th>硬件平台</th><td>SO101 主从机械臂 + 树莓派 5 + 全局/腕部多视角相机</td></tr>
+        <tr><th>策略与训练</th><td>LeRobot ACT（Action Chunking Transformer），训练 50,000 步（Loss 由 0.1 收敛至 0.03）</td></tr>
+      </table>
+      <ul>
+        <li>打通 Ubuntu 训练/控制端与树莓派 5 局域网通信，完成主从臂零位标定、多相机同步与遥操作数据录制清洗。</li>
+        <li>脱离主臂遥操作后，仅凭实时相机画面完成桌面方块抓取与目标容器放置。</li>
+      </ul>
+      <p class="dl">直接打开视频文件：<a href="videos/so101_lerobot_inference.mp4">so101_lerobot_inference.mp4</a></p>
+    </section>
+  </div>
+</body>
+</html>
