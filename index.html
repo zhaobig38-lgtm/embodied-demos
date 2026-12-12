@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>权大兆 - 机器人与具身智能真机实验记录</title>
+  <title>权大兆 - 具身智能策略真机推理记录（π0.5 / LeRobot ACT）</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -25,12 +25,12 @@
       margin-bottom: 20px;
     }
     h1 {
-      font-size: 1.45rem;
+      font-size: 1.42rem;
       font-weight: 600;
       margin-bottom: 6px;
     }
     .meta {
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: #57606a;
       margin-bottom: 10px;
     }
@@ -118,24 +118,31 @@
       font-size: 0.84rem;
       color: #57606a;
     }
-    .dl a {
+    .dl a, .note a {
       color: #0969da;
       text-decoration: none;
     }
-    .dl a:hover {
+    .dl a:hover, .note a:hover {
       text-decoration: underline;
+    }
+    .note {
+      font-size: 0.86rem;
+      color: #57606a;
+      background: #ffffff;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 14px 20px;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1>权大兆 — 机器人与具身智能真机实验记录</h1>
-      <p class="meta">厦门大学嘉庚学院 · 自动化（2028 届）</p>
+      <h1>权大兆 — 具身智能策略真机推理实验记录</h1>
+      <p class="meta">厦门大学嘉庚学院 · 自动化（2028 届）｜本页仅收录端到端视觉动作策略（π0.5 VLA / LeRobot ACT）真机推理录像</p>
       <div class="nav">
         <a href="https://github.com/zhaobig38-lgtm">GitHub 主页</a>
         <a href="https://github.com/zhaobig38-lgtm/pi05-piper-rtc-deploy">π0.5 双臂 RTC + 105Hz 部署代码</a>
-        <a href="https://github.com/zhaobig38-lgtm/stm32h7-wheel-leg-robot">STM32H7 轮腿机器人固件源码</a>
         <a href="mailto:273515505@qq.com">273515505@qq.com</a>
       </div>
     </header>
@@ -180,25 +187,9 @@
       <p class="dl">视频直链：<a href="videos/so101_lerobot_inference.mp4">so101_lerobot_inference.mp4</a></p>
     </section>
 
-    <section class="item" id="wheel-leg">
-      <div class="item-head">
-        <h2 class="item-title">3. STM32H723 轮腿机器人实机平衡、转向与腿长调节测试（全国嵌入式芯片与系统设计竞赛）</h2>
-        <span class="item-time">2026.03 – 2026.08</span>
-      </div>
-      <video controls playsinline preload="metadata" poster="videos/wheel_leg_poster.jpg">
-        <source src="videos/stm32h7_wheel_leg.mp4" type="video/mp4" />
-      </video>
-      <table>
-        <tr><th>主控与通信</th><td>STM32H723VGT6（480MHz，FreeRTOS 1kHz 控制）+ ESP32-C3（BLE 手柄接收 → UART10 DMA 三重校验）</td></tr>
-        <tr><th>执行与感知</th><td>双路 CAN-FD（MIT 力矩模式）驱动 2×达妙 3510 轮电机 + 2×达妙 3507 关节电机；板载 BMI088 六轴 IMU</td></tr>
-        <tr><th>控制算法</th><td>Mahony 四元数姿态解算 + 一阶倒立摆 LQR 自平衡 + 五连杆 VMC 腿部力矩映射 + 四阶段跳跃状态机</td></tr>
-      </table>
-      <ul>
-        <li>1kHz 实时完成姿态解算、LQR 状态反馈与五连杆 VMC 雅可比力矩映射，支持原地/行进自平衡、差速转向与 0.05m–0.10m 连续腿长收放。</li>
-        <li>实现手柄互锁触发的“压腿—蹬伸—收腿—落地”跳跃越障状态机与大倾角倒地自恢复逻辑。</li>
-      </ul>
-      <p class="dl">视频直链：<a href="videos/stm32h7_wheel_leg.mp4">stm32h7_wheel_leg.mp4</a>｜完整固件源码：<a href="https://github.com/zhaobig38-lgtm/stm32h7-wheel-leg-robot">stm32h7-wheel-leg-robot</a></p>
-    </section>
+    <div class="note">
+      其他方向项目（传统模型控制 / 嵌入式底层开发，非端到端学习策略）：<a href="https://zhaobig38-lgtm.github.io/stm32h7-wheel-leg-robot/">STM32H723 轮腿机器人底层控制实机演示</a>（<a href="https://github.com/zhaobig38-lgtm/stm32h7-wheel-leg-robot">固件源码</a>）
+    </div>
   </div>
 </body>
 </html>
